@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookies · Ironbloom Arborium Collective</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- fontawesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- reset & base : ironbloom design language (same as privacy) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f9f6f0;  /* warm limestone */
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    :root {
+      --iron-oxide: #6f4e3a;
+      --iron-light: #b8a187;
+      --bloom-gold: #c9a87c;
+      --arbor-green: #3f5e4a;
+      --limestone: #f3ede5;
+      --shadow-sm: 0 6px 18px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 40px -12px rgba(0,0,0,0.08), 0 8px 24px -6px rgba(0,0,0,0.02);
+    }
+
+    h1, h2, h3, h4, .editorial {
+      font-family: 'EB Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .ui-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+    }
+
+    /* ----- navigation (identical to privacy) ----- */
+    .nav-ironbloom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1.2rem;
+      border-bottom: 1px solid rgba(111, 78, 58, 0.12);
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: #6f4e3a;
+      color: #f9f6f0;
+      width: 48px;
+      height: 48px;
+      border-radius: 60% 40% 50% 50% / 45% 50% 50% 55%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transform: rotate(-2deg);
+      box-shadow: 0 8px 12px -8px rgba(111,78,58,0.3);
+    }
+
+    .logo-text {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #1e1e1e;
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: #6f4e3a;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 0.9rem;
+      display: block;
+      margin-top: -4px;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2d2d2d;
+      align-items: center;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2d2d2d;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      color: #6f4e3a;
+      border-bottom-color: #c9a87c;
+    }
+    .nav-cta {
+      background: #3f5e4a;
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px 12px 40px 12px;
+      font-weight: 600;
+      border: none;
+      transition: 0.25s;
+    }
+    .nav-cta:hover {
+      background: #2f4a37;
+      transform: scale(0.97);
+      border-bottom-color: transparent !important;
+    }
+
+    /* ----- cookie hero (mild variation) ----- */
+    .cookie-hero {
+      padding: 3rem 0 1.5rem;
+    }
+    .cookie-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .cookie-hero h1 i {
+      color: #6f4e3a;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .cookie-hero .sub {
+      font-size: 1.2rem;
+      color: #3d3d3d;
+      border-left: 6px solid #c9a87c;
+      padding-left: 1.8rem;
+      margin-top: 0.6rem;
+      max-width: 680px;
+    }
+
+    /* ----- cookie content (card style) ----- */
+    .cookie-content {
+      background: white;
+      border-radius: 60px 12px 60px 12px;
+      padding: 2.8rem 3rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(201,168,124,0.2);
+      margin: 2rem 0 4rem;
+    }
+
+    .cookie-content h2 {
+      font-size: 2rem;
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+      color: #1e1e1e;
+      border-bottom: 2px solid #f3ede5;
+      padding-bottom: 0.3rem;
+    }
+    .cookie-content h2:first-of-type {
+      margin-top: 0;
+    }
+    .cookie-content h3 {
+      font-size: 1.3rem;
+      margin: 1.8rem 0 0.5rem;
+      font-weight: 600;
+      color: #3f5e4a;
+    }
+    .cookie-content p {
+      margin-bottom: 1rem;
+      color: #2d2d2d;
+    }
+    .cookie-content ul {
+      margin: 0.8rem 0 1.5rem 1.8rem;
+      list-style: square;
+      color: #2d2d2d;
+    }
+    .cookie-content ul li {
+      margin-bottom: 0.4rem;
+    }
+    .cookie-content .highlight-box {
+      background: #f3ede5;
+      padding: 1.2rem 2rem;
+      border-radius: 60px 8px 60px 8px;
+      margin: 1.5rem 0;
+      border-left: 6px solid #6f4e3a;
+    }
+    .cookie-content a {
+      color: #6f4e3a;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .cookie-content a:hover {
+      color: #3f5e4a;
+    }
+    .cookie-content .small-note {
+      font-size: 0.9rem;
+      color: #5a4a3a;
+      background: #fcfaf7;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #e3d7c8;
+      margin-top: 1rem;
+    }
+
+    /* cookie preference card */
+    .pref-card {
+      background: #faf7f2;
+      border-radius: 40px 8px 40px 8px;
+      padding: 1.5rem 2rem;
+      margin: 1.2rem 0;
+      border: 1px solid #e3d7c8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pref-card .label {
+      font-weight: 600;
+      color: #1e1e1e;
+    }
+    .pref-card .badge {
+      background: #6f4e3a;
+      color: white;
+      padding: 0.2rem 1rem;
+      border-radius: 40px 8px 40px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .pref-card .badge.optional {
+      background: #b8a187;
+    }
+    .toggle-indicator {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    .toggle-indicator .on {
+      color: #3f5e4a;
+      font-weight: 600;
+    }
+    .toggle-indicator .off {
+      color: #a09181;
+    }
+
+    /* ----- footer (same) ----- */
+    .footer-ironbloom {
+      margin-top: 2rem;
+      padding: 3rem 0 2rem;
+      border-top: 2px solid #6f4e3a20;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footer-ironbloom .col h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .footer-ironbloom a {
+      display: block;
+      color: #3d3d3d;
+      text-decoration: none;
+      margin-bottom: 0.4rem;
+    }
+    .footer-ironbloom a:hover {
+      color: #6f4e3a;
+    }
+    .footer-ironbloom .newsletter {
+      background: #f3ede5;
+      border-radius: 60px 12px 60px 12px;
+      padding: 0.8rem 1.5rem;
+      margin-top: 0.8rem;
+      display: inline-block;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .footer-ironbloom {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cookie-hero h1 { font-size: 2.6rem; }
+      .cookie-content { padding: 1.8rem; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 0 0.8rem; }
+      .logo-text { font-size: 1.3rem; }
+      .footer-ironbloom { grid-template-columns: 1fr; }
+    }
+
+    .text-iron { color: #6f4e3a; }
+    .text-gold { color: #c9a87c; }
+    .mt-2 { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- NAVIGATION : identical to privacy page (with active state for cookies) -->
+  <nav class="nav-ironbloom">
+    <a href="#" class="brand-logo">
+      <div class="logo-icon"><i class="fas fa-seedling" style="transform: rotate(15deg);"></i></div>
+      <div class="logo-text">Ironbloom <span>arborium collective</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html" style="border-bottom-color: #c9a87c;">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html">DISCLAMIER</a></li>
+    </ul>
+  </nav>
+
+  <!-- COOKIE HERO -->
+  <section class="cookie-hero">
+    <h1><i>Crumb</i> &amp; <span class="text-iron">consent</span></h1>
+    <div class="sub">We use cookies lightly — like a dusting of soil on a seedling. Here’s what we leave behind.</div>
+  </section>
+
+  <!-- COOKIE CONTENT (core) -->
+  <div class="cookie-content">
+    <h2>Cookies Policy</h2>
+    <p><strong>Last updated:</strong> 20 July 2026</p>
+    <p>Ironbloom Arborium Collective (“we”, “us”, “our”) uses cookies and similar technologies to enhance your experience, analyse site usage, and remember your preferences. This policy explains what cookies are, how we use them, and how you can manage them.</p>
+
+    <div class="highlight-box">
+      <i class="fas fa-cookie-bite" style="color: #6f4e3a; margin-right: 0.5rem;"></i>
+      <strong>Our approach:</strong> We use minimal, privacy-friendly cookies. No third‑party tracking for advertising.
+    </div>
+
+    <h2>1. What are cookies?</h2>
+    <p>Cookies are small text files stored on your device when you visit a website. They help us remember your actions and preferences over time, so you don’t have to re-enter them each time you return.</p>
+
+    <h2>2. How we use cookies</h2>
+    <p>We categorise cookies as follows:</p>
+    <ul>
+      <li><strong>Strictly necessary:</strong> essential for the website to function (e.g., navigation, security).</li>
+      <li><strong>Performance / analytics:</strong> help us understand how visitors interact with our site (anonymised).</li>
+      <li><strong>Functional:</strong> remember your preferences (e.g., language, region).</li>
+    </ul>
+
+    <!-- cookie preference cards (visual summary) -->
+    <div class="pref-card">
+      <span class="label"><i class="fas fa-shield-alt" style="color: #3f5e4a; margin-right: 0.5rem;"></i> Necessary cookies</span>
+      <span class="badge">always active</span>
+      <span class="toggle-indicator"><span class="on"><i class="fas fa-check-circle"></i> on</span></span>
+    </div>
+    <div class="pref-card">
+      <span class="label"><i class="fas fa-chart-line" style="color: #6f4e3a; margin-right: 0.5rem;"></i> Analytics (anonymised)</span>
+      <span class="badge optional">optional</span>
+      <span class="toggle-indicator"><span class="off"><i class="far fa-circle"></i> off (default)</span></span>
+    </div>
+    <div class="pref-card">
+      <span class="label"><i class="fas fa-sliders-h" style="color: #b8a187; margin-right: 0.5rem;"></i> Functional preferences</span>
+      <span class="badge optional">optional</span>
+      <span class="toggle-indicator"><span class="off"><i class="far fa-circle"></i> off (default)</span></span>
+    </div>
+
+    <h2>3. Your consent</h2>
+    <p>When you first visit our site, we ask for your consent to set non‑essential cookies. You can change your preferences at any time by clicking the “Cookie Settings” link in the footer. Essential cookies are always active.</p>
+
+    <h2>4. Third‑party cookies</h2>
+    <p>We do not use third‑party advertising cookies. We may use a limited set of trusted providers (e.g., for analytics) that are bound by strict data protection terms. No personal data is shared.</p>
+
+    <h2>5. How to manage cookies</h2>
+    <p>You can control cookies through your browser settings. Most browsers allow you to block or delete cookies. However, disabling essential cookies may affect the functionality of our website.</p>
+    <ul>
+      <li><strong>Chrome:</strong> Settings → Privacy and security → Cookies and other site data.</li>
+      <li><strong>Firefox:</strong> Options → Privacy & Security → Cookies and Site Data.</li>
+      <li><strong>Safari:</strong> Preferences → Privacy → Cookies and website data.</li>
+      <li><strong>Edge:</strong> Settings → Cookies and site permissions.</li>
+    </ul>
+
+    <h2>6. Changes to this policy</h2>
+    <p>We may update this policy occasionally. The current version will always be posted on this page with the effective date. We encourage you to review it periodically.</p>
+
+    <div class="small-note">
+      <i class="fas fa-seedling" style="color: #6f4e3a; margin-right: 0.5rem;"></i>
+      We treat your data like a tender cutting — with respect and care.
+    </div>
+  </div>
+
+  <!-- FOOTER : exact same as privacy page -->
+  <footer class="footer-ironbloom">
+    <div class="col">
+      <h4><i class="fas fa-seedling" style="color:#6f4e3a;"></i> Ironbloom Arborium</h4>
+      <p style="color:#5a4a3a; max-width: 240px;">A collective of writers, ecologists, and gardeners exploring the living edge of cultivation.</p>
+      <div class="newsletter"><i class="far fa-envelope"></i> subscribe to the weekly letter</div>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Authors</a><a href="#">Archive</a><a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a><a href="#">Contact</a><a href="#">Editorial Policy</a><a href="#">Privacy &amp; Terms</a><a href="#">Cookie Policy</a>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <a href="#">Disclaimer</a><a href="#">Terms &amp; Conditions</a><a href="#">Sitemap</a><a href="#">FAQ</a>
+    </div>
+  </footer>
+  <div style="border-top: 1px solid #d9cfc0; padding: 1.2rem 0; text-align: center; font-size: 0.8rem; color: #8a7a6a;">
+    © 2026 Ironbloom Arborium Collective — crafted with soil and curiosity.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Ironbloom Arborium Collective</title>
+  <!-- premium typography: inter + eb garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- fontawesome (minimal icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- reset & base : ironbloom design language ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f9f6f0;  /* warm limestone */
+      color: #1e1e1e;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- brand identity : ironbloom arborium collective ----- */
+    :root {
+      --iron-oxide: #6f4e3a;    /* primary deep earth */
+      --iron-light: #b8a187;    /* weathered bark */
+      --bloom-gold: #c9a87c;    /* accent / pollen */
+      --arbor-green: #3f5e4a;   /* secondary forest */
+      --limestone: #f3ede5;     /* background base */
+      --shadow-sm: 0 6px 18px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 40px -12px rgba(0,0,0,0.08), 0 8px 24px -6px rgba(0,0,0,0.02);
+      --shadow-lg: 0 40px 70px -16px rgba(0,0,0,0.12);
+    }
+
+    /* ----- typography : garamond for editorial, inter for ui ----- */
+    h1, h2, h3, h4, .editorial {
+      font-family: 'EB Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .ui-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+    }
+
+    /* ----- navigation : asymmetrical, floating ----- */
+    .nav-ironbloom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1.2rem;
+      border-bottom: 1px solid rgba(111, 78, 58, 0.12);
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background: #6f4e3a;
+      color: #f9f6f0;
+      width: 48px;
+      height: 48px;
+      border-radius: 60% 40% 50% 50% / 45% 50% 50% 55%; /* organic */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transform: rotate(-2deg);
+      box-shadow: 0 8px 12px -8px rgba(111,78,58,0.3);
+    }
+
+    .logo-text {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #1e1e1e;
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: #6f4e3a;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 0.9rem;
+      display: block;
+      margin-top: -4px;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2d2d2d;
+      align-items: center;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2d2d2d;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      color: #6f4e3a;
+      border-bottom-color: #c9a87c;
+    }
+    .nav-cta {
+      background: #3f5e4a;
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px 12px 40px 12px;
+      font-weight: 600;
+      border: none;
+      transition: 0.25s;
+    }
+    .nav-cta:hover {
+      background: #2f4a37;
+      transform: scale(0.97);
+      border-bottom-color: transparent !important;
+    }
+
+    /* ----- contact page hero ----- */
+    .contact-hero {
+      padding: 3rem 0 2rem;
+    }
+    .contact-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .contact-hero h1 i {
+      color: #6f4e3a;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .contact-hero .sub {
+      font-size: 1.2rem;
+      color: #3d3d3d;
+      border-left: 6px solid #c9a87c;
+      padding-left: 1.8rem;
+      margin-top: 0.6rem;
+      max-width: 600px;
+    }
+
+    /* ----- contact grid: form + info ----- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      padding: 2rem 0 4rem;
+    }
+
+    /* form */
+    .contact-form {
+      background: white;
+      border-radius: 60px 12px 60px 12px;
+      padding: 2.5rem 2.8rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(201,168,124,0.2);
+    }
+    .contact-form h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    .contact-form .form-desc {
+      color: #5a4a3a;
+      margin-bottom: 1.8rem;
+      font-size: 0.95rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      color: #2d2d2d;
+      margin-bottom: 0.3rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #d9cfc0;
+      border-radius: 30px 6px 30px 6px;
+      background: #fcfaf7;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: 2px solid #6f4e3a40;
+      border-color: #6f4e3a;
+    }
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .btn-submit {
+      background: #3f5e4a;
+      color: white;
+      border: none;
+      padding: 0.9rem 2.4rem;
+      border-radius: 60px 12px 60px 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: var(--shadow-sm);
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover {
+      background: #2f4a37;
+      transform: scale(0.98);
+    }
+
+    /* info panel */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .info-card {
+      background: #f3ede5;
+      border-radius: 40px 8px 40px 8px;
+      padding: 1.8rem 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(111,78,58,0.06);
+    }
+    .info-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .info-card h3 i {
+      color: #6f4e3a;
+      width: 1.6rem;
+    }
+    .info-card p, .info-card a {
+      color: #3d3d3d;
+      text-decoration: none;
+      line-height: 1.7;
+    }
+    .info-card a:hover {
+      color: #6f4e3a;
+      text-decoration: underline;
+    }
+    .info-card .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+      font-size: 1.3rem;
+    }
+    .info-card .social-links a {
+      color: #5a4a3a;
+      transition: 0.2s;
+    }
+    .info-card .social-links a:hover {
+      color: #6f4e3a;
+      transform: translateY(-2px);
+    }
+
+    /* map placeholder */
+    .map-placeholder {
+      background: #d9cfc0;
+      border-radius: 120px 12px 120px 12px;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      color: #3d3d3d;
+      border: 2px dashed #6f4e3a30;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .map-placeholder i {
+      font-size: 2.4rem;
+      color: #6f4e3a;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* ----- FOOTER : handcrafted ----- */
+    .footer-ironbloom {
+      margin-top: 4rem;
+      padding: 3rem 0 2rem;
+      border-top: 2px solid #6f4e3a20;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footer-ironbloom .col h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .footer-ironbloom a {
+      display: block;
+      color: #3d3d3d;
+      text-decoration: none;
+      margin-bottom: 0.4rem;
+    }
+    .footer-ironbloom a:hover {
+      color: #6f4e3a;
+    }
+    .footer-ironbloom .newsletter {
+      background: #f3ede5;
+      border-radius: 60px 12px 60px 12px;
+      padding: 0.8rem 1.5rem;
+      margin-top: 0.8rem;
+      display: inline-block;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .contact-grid, .footer-ironbloom {
+        grid-template-columns: 1fr;
+      }
+      .contact-hero h1 { font-size: 2.6rem; }
+      .contact-form { padding: 1.8rem; }
+      .nav-links { gap: 1rem; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 0 0.8rem; }
+      .logo-text { font-size: 1.3rem; }
+    }
+
+    .text-iron { color: #6f4e3a; }
+    .text-gold { color: #c9a87c; }
+    .mt-2 { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- NAVIGATION : ironbloom unique (same as homepage) -->
+  <nav class="nav-ironbloom">
+    <a href="#" class="brand-logo">
+      <div class="logo-icon"><i class="fas fa-seedling" style="transform: rotate(15deg);"></i></div>
+      <div class="logo-text">Ironbloom <span>arborium collective</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" style="border-bottom-color: #c9a87c;">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html">DISCLAMIER</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTACT HERO -->
+  <section class="contact-hero">
+    <h1><i>Correspondence</i> &amp; <span class="text-iron">cultivation</span></h1>
+    <div class="sub">Reach out to the arborium — we reply to every letter, whether digital or botanical.</div>
+  </section>
+
+  <!-- CONTACT GRID : form + info -->
+  <section class="contact-grid">
+
+    <!-- left: contact form -->
+    <div class="contact-form">
+      <h2>Send a <span class="text-iron">note</span></h2>
+      <p class="form-desc"><i class="fas fa-feather-alt" style="color:#6f4e3a;"></i> Your message will be read by our editorial council.</p>
+      <form action="#" method="POST">
+        <div class="form-group">
+          <label for="name"><i class="far fa-user"></i> Full name</label>
+          <input type="text" id="name" placeholder="e.g. Hazel Greenwood" required>
+        </div>
+        <div class="form-group">
+          <label for="email"><i class="far fa-envelope"></i> Email address</label>
+          <input type="email" id="email" placeholder="hazel@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="subject"><i class="far fa-pen"></i> Subject</label>
+          <select id="subject">
+            <option>Field note submission</option>
+            <option>Editorial inquiry</option>
+            <option>Collaboration</option>
+            <option>General question</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message"><i class="far fa-comment-dots"></i> Message</label>
+          <textarea id="message" placeholder="Write to us… we’re listening."></textarea>
+        </div>
+        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane" style="margin-right: 0.4rem;"></i> Send</button>
+      </form>
+    </div>
+
+    <!-- right: contact info + map -->
+    <div class="contact-info">
+
+      <div class="info-card">
+        <h3><i class="fas fa-location-dot"></i> Arborium</h3>
+        <p>Ironbloom House, 42 Garden Lane<br>Ashford, Kent TN24 8QX<br>United Kingdom</p>
+        <p style="margin-top: 0.4rem;"><i class="fas fa-phone-alt" style="width:1.6rem; color:#6f4e3a;"></i> +44 (0) 123 4567 890</p>
+        <p><i class="fas fa-envelope" style="width:1.6rem; color:#6f4e3a;"></i> <a href="mailto:hello@ironbloomarborium.co">hello@ironbloomarborium.co</a></p>
+      </div>
+
+      <div class="info-card">
+        <h3><i class="fas fa-clock"></i> Hours</h3>
+        <p><strong>Reading room &amp; garden:</strong><br>Mon–Fri: 9:00 – 17:00<br>Sat: 10:00 – 15:00 (by appointment)<br>Sun: closed for soil contemplation</p>
+      </div>
+
+      <div class="info-card">
+        <h3><i class="fas fa-share-nodes"></i> Elsewhere</h3>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Bluesky"><i class="fab fa-bluesky"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+        </div>
+        <p style="margin-top: 0.5rem; font-size:0.85rem;">#IronbloomArborium</p>
+      </div>
+
+      <!-- map placeholder -->
+      <div class="map-placeholder">
+        <i class="fas fa-tree"></i>
+        <span style="font-weight:500;">The Arborium is rooted here</span><br>
+        <span style="font-size:0.8rem;">(interactive map — find us among the oaks)</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER : same as homepage, handcrafted -->
+  <footer class="footer-ironbloom">
+    <div class="col">
+      <h4><i class="fas fa-seedling" style="color:#6f4e3a;"></i> Ironbloom Arborium</h4>
+      <p style="color:#5a4a3a; max-width: 240px;">A collective of writers, ecologists, and gardeners exploring the living edge of cultivation.</p>
+      <div class="newsletter"><i class="far fa-envelope"></i> subscribe to the weekly letter</div>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Authors</a><a href="#">Archive</a><a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a><a href="#">Contact</a><a href="#">Editorial Policy</a><a href="#">Privacy &amp; Terms</a><a href="#">Cookie Policy</a>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <a href="#">Disclaimer</a><a href="#">Terms &amp; Conditions</a><a href="#">Sitemap</a><a href="#">FAQ</a>
+    </div>
+  </footer>
+  <div style="border-top: 1px solid #d9cfc0; padding: 1.2rem 0; text-align: center; font-size: 0.8rem; color: #8a7a6a;">
+    © 2026 Ironbloom Arborium Collective — crafted with soil and curiosity.
+  </div>
+
+</div>
+</body>
+</html>
